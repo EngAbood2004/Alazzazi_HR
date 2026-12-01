@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('إعداد النظام') }} | {{ __('موارد') }}</title>
+    <title>{{ __('إعداد النظام') }} | {{ config('app.name') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>body { font-family: "IBM Plex Sans Arabic", sans-serif; }</style>
@@ -11,7 +11,7 @@
 <body class="grid min-h-screen place-items-center bg-slate-950 p-5">
     <main class="w-full max-w-lg rounded-3xl bg-white p-8 shadow-2xl">
         <div class="mb-7">
-            <div class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-teal-400 text-2xl font-bold text-slate-950">م</div>
+            <div class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-teal-400 text-2xl font-bold text-slate-950">A</div>
             <p class="text-sm font-semibold text-teal-700">{{ __('خطوة واحدة للبدء') }}</p>
             <h1 class="mt-1 text-2xl font-bold text-slate-900">{{ __('إنشاء مدير النظام') }}</h1>
             <p class="mt-2 text-sm leading-6 text-slate-500">{{ __('هذا التسجيل متاح مرة واحدة فقط، لإنشاء أول حساب بصلاحيات كاملة.') }}</p>

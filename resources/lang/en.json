@@ -1,5 +1,4 @@
 {
-    "موارد": "Mawared",
     "لوحة التحكم": "Dashboard",
     "الموظفون": "Employees",
     "الرواتب": "Payroll",
@@ -112,7 +111,7 @@
     "هذا التسجيل متاح مرة واحدة فقط، لإنشاء أول حساب بصلاحيات كاملة.": "This one-time setup creates the first account with full access.",
     "إنشاء المدير وبدء الاستخدام": "Create administrator and get started",
     "مرحباً بعودتك": "Welcome back",
-    "سجّل الدخول إلى منصة موارد": "Sign in to Mawared",
+    "سجّل الدخول إلى منصة :app": "Sign in to :app",
     "تذكرني": "Remember me",
     "إعداد النظام": "Set up your system",
     "خطوة واحدة للبدء": "One step to get started",
@@ -194,7 +193,6 @@
     "مستخدم": "users",
     "حفظ التعديلات": "Save changes",
     "مرحباً بعودتك": "Welcome back",
-    "سجّل الدخول إلى منصة موارد": "Sign in to Mawared",
     "كلمة المرور": "Password",
     "تذكرني": "Remember me",
     "تسجيل الدخول": "Sign in",

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', __('لوحة التحكم')) | {{ __('موارد') }}</title>
+    <title>@yield('title', __('لوحة التحكم')) | {{ config('app.name') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +36,8 @@
 <div class="min-h-screen lg:flex">
     <aside id="sidebar" class="fixed inset-y-0 right-0 z-40 flex w-72 -translate-x-full flex-col bg-slate-950 text-slate-200 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
         <div class="flex h-20 items-center gap-3 border-b border-white/10 px-6">
-            <div class="grid h-11 w-11 place-items-center rounded-2xl bg-teal-400 text-lg font-bold text-slate-950">م</div>
-            <div><p class="text-lg font-bold text-white">موارد</p><p class="text-xs text-slate-400">إدارة الموارد البشرية</p></div>
+            <div class="grid h-11 w-11 place-items-center rounded-2xl bg-teal-400 text-lg font-bold text-slate-950">A</div>
+            <div><p class="text-lg font-bold text-white">{{ config('app.name') }}</p><p class="text-xs text-slate-400">إدارة الموارد البشرية</p></div>
         </div>
         <nav class="flex-1 space-y-1 overflow-y-auto px-4 py-6">
             <p class="mb-3 px-3 text-xs font-semibold tracking-wider text-slate-500">{{ __('الرئيسية') }}</p>

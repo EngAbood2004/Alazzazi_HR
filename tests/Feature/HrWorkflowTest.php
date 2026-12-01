@@ -88,6 +88,43 @@ class HrWorkflowTest extends TestCase
         $this->assertSame(3000.0, (float) $run->payslips()->firstOrFail()->basic_salary);
     }
 
+    public function test_generating_an_approved_period_opens_existing_payroll_without_replacing_payslips(): void
+    {
+        $admin = $this->createAdmin();
+        $employee = $this->createEmployee();
+        $run = PayrollRun::create([
+            'month' => 12,
+            'year' => 2026,
+            'status' => 'approved',
+            'total_gross' => 2100,
+            'total_net' => 1985,
+        ]);
+        $run->payslips()->create([
+            'employee_id' => $employee->id,
+            'basic_salary' => 2000,
+            'allowances' => 100,
+            'gross' => 2100,
+            'social_security' => 105,
+            'income_tax' => 0,
+            'other_deductions' => 10,
+            'net' => 1985,
+        ]);
+
+        $response = $this->actingAs($admin)->post(route('payroll.generate'), [
+            'month' => 12,
+            'year' => 2026,
+        ]);
+
+        $response->assertRedirect(route('payroll.show', $run))
+            ->assertSessionHas('ok', 'دورة الرواتب لهذه الفترة معتمدة أو مدفوعة بالفعل. لم يتم تغييرها.');
+        $this->assertDatabaseCount('payslips', 1);
+        $this->assertDatabaseHas('payroll_runs', [
+            'id' => $run->id,
+            'status' => 'approved',
+            'total_net' => 1985,
+        ]);
+    }
+
     public function test_language_preference_is_saved_and_translates_first_run_page(): void
     {
         $this->post(route('language.update'), ['locale' => 'en'])->assertRedirect();

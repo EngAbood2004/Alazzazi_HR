@@ -29,6 +29,16 @@ class PayrollController extends Controller
             'year' => 'required|integer|min:2000|max:2100',
         ]);
 
+        $existingRun = PayrollRun::query()
+            ->where('month', $data['month'])
+            ->where('year', $data['year'])
+            ->first();
+
+        if ($existingRun !== null && $existingRun->status !== 'draft') {
+            return redirect()->route('payroll.show', $existingRun)
+                ->with('ok', 'دورة الرواتب لهذه الفترة معتمدة أو مدفوعة بالفعل. لم يتم تغييرها.');
+        }
+
         if (! Employee::where('status', 'active')->exists()) {
             throw ValidationException::withMessages([
                 'month' => 'لا يمكن توليد الرواتب قبل تسجيل موظف نشط واحد على الأقل.',
