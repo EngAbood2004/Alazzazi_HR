@@ -4,6 +4,7 @@
 @section('content')
 <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
     <div><a href="{{ route('payroll.index') }}" class="text-sm font-medium text-teal-700">{{ __('→ جميع الدورات') }}</a><h2 class="mt-2 text-xl font-bold">{{ __('دورة :period', ['period' => $run->month.'/'.$run->year]) }}</h2></div>
+    <a href="{{ route('payroll.export', $run) }}" class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">{{ __('تصدير Excel') }}</a>
     @if($run->status === 'draft' && auth()->user()->hasPermissionTo('payroll.manage'))
         <form method="POST" action="{{ route('payroll.approve', $run) }}">@csrf<button class="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800">{{ __('اعتماد الدورة') }}</button></form>
     @endif

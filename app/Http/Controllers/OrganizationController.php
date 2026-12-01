@@ -22,12 +22,22 @@ class OrganizationController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('organizations.index', compact('organizations'));
+        $organizationsForMap = $organizations
+            ->filter(fn (Organization $organization): bool => $organization->latitude !== null && $organization->longitude !== null)
+            ->map(fn (Organization $organization): array => [
+                'name' => $organization->name,
+                'address' => $organization->address,
+                'latitude' => $organization->latitude,
+                'longitude' => $organization->longitude,
+            ])
+            ->values();
+
+        return view('organizations.index', compact('organizations', 'organizationsForMap'));
     }
 
     public function create(): View
     {
-        return view('organizations.form', ['organization' => new Organization()]);
+        return view('organizations.form', ['organization' => new Organization]);
     }
 
     public function store(Request $request): RedirectResponse

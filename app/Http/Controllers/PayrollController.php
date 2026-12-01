@@ -2,17 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\PayrollExport;
+use App\Models\Employee;
 use App\Models\PayrollRun;
 use App\Services\PayrollService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
-use App\Models\Employee;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class PayrollController extends Controller
 {
-    public function __construct(private PayrollService $payroll)
-    {
-    }
+    public function __construct(private PayrollService $payroll) {}
 
     public function index()
     {
@@ -44,6 +45,13 @@ class PayrollController extends Controller
         $run->load('payslips.employee');
 
         return view('payroll.show', compact('run'));
+    }
+
+    public function export(PayrollRun $run): BinaryFileResponse
+    {
+        $fileName = sprintf('payroll_%04d_%02d.xlsx', $run->year, $run->month);
+
+        return Excel::download(new PayrollExport($run), $fileName);
     }
 
     public function approve(PayrollRun $run)

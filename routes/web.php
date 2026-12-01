@@ -1,15 +1,15 @@
 <?php
 
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
-use App\Http\Controllers\ReportController;
-use App\Http\Controllers\PayrollController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\UserController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\OrganizationController;
+use App\Http\Controllers\PayrollController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(LocaleController::class)->group(function () {
@@ -37,6 +37,7 @@ Route::middleware(LocaleController::class)->group(function () {
         Route::get('/payroll', [PayrollController::class, 'index'])->middleware('permission:payroll.view')->name('payroll.index');
         Route::post('/payroll/generate', [PayrollController::class, 'generate'])->middleware('permission:payroll.manage')->name('payroll.generate');
         Route::get('/payroll/{run}', [PayrollController::class, 'show'])->middleware('permission:payroll.view')->name('payroll.show');
+        Route::get('/payroll/{run}/export', [PayrollController::class, 'export'])->middleware('permission:payroll.view')->name('payroll.export');
         Route::post('/payroll/{run}/approve', [PayrollController::class, 'approve'])->middleware('permission:payroll.manage')->name('payroll.approve');
 
         Route::get('/attendance', [AttendanceController::class, 'index'])->middleware('permission:attendance.view')->name('attendance.index');
